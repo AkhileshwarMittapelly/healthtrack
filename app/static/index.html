@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HealthTrack</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<main>
+  <h1>HealthTrack</h1>
+  <p class="sub">Log your symptoms and share the trend with your doctor.</p>
+
+  <section class="card">
+    <label>Patient ID <input id="pid" value="patient-1" maxlength="64"></label>
+    <form id="form" novalidate>
+      <label>Symptom <input id="desc" maxlength="500" placeholder="e.g. headache"></label>
+      <label>Severity (1-10) <input id="sev" type="number" min="1" max="10" value="5"></label>
+      <button type="submit" id="btn">Log symptom</button>
+    </form>
+    <div id="msg" role="status" aria-live="polite"></div>
+  </section>
+
+  <section class="card">
+    <h2>Average severity, last 30 days</h2>
+    <div id="chart"><p class="empty">No data yet.</p></div>
+  </section>
+
+  <section class="card">
+    <h2>Logged symptoms</h2>
+    <table>
+      <thead><tr><th>Time</th><th>Symptom</th><th>Severity</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p id="none" class="empty">No symptoms logged yet.</p>
+  </section>
+</main>
+<script src="/static/app.js"></script>
+</body>
+</html>
