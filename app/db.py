@@ -3,8 +3,11 @@ import os
 import sqlite3
 from datetime import datetime, timezone
 
-DB_PATH = os.environ.get("HEALTHTRACK_DB", "healthtrack.db")
-
+DB_PATH = os.environ.get(
+    "HEALTHTRACK_DB",
+    os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "healthtrack.db"),
+)
+print("Using database:", DB_PATH)
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS symptom_logs (
     id INTEGER PRIMARY KEY AUTOINCREMENT,

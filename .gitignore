@@ -2,3 +2,7 @@ __pycache__/
 *.db
 .venv/
 .pytest_cache/
+
+*.db
+__pycache__/
+.venv/
